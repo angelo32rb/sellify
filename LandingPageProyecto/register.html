@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/stylelogin.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Iniciar Sesión</title>
+  </head>
+
+  <body>
+    <div class="back-to-main">
+      <button
+        class="go-to-main-button"
+        onclick="window.location.href='index.html'"
+      >
+        Volver a la Página Principal
+      </button>
+    </div>
+
+    <!-- sección para crear cuenta -->
+    <div class="container" id="container">
+      <div class="form-container sign-up">
+        <form id="signup-form">
+          <h1>Crear Cuenta</h1>
+          <div class="social-icons">
+            <a href="#" class="icon"
+              ><i class="fa-brands fa-google-plus-g"></i
+            ></a>
+            <a href="#" class="icon"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="icon"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="icon"
+              ><i class="fa-brands fa-linkedin-in"></i
+            ></a>
+          </div>
+          <span>o utiliza tu correo para registrarte</span>
+          <input type="text" id="user" placeholder="Name" />
+          <input type="email" id="email" placeholder="Email" />
+          <input type="password" id="password" placeholder="Password" />
+        </form>
+      </div>
+
+      <!-- sección para iniciar sesión -->
+
+      <div class="form-container sign-in">
+        <form>
+          <h1>Registrarse</h1>
+          <input type="text" id="registerUser" placeholder="Nombre" />
+          <input type="email" id="registerEmail" placeholder="Email" />
+          <input type="text" id="shop" placeholder="Nombre de tu tienda" />
+          <input
+            type="password"
+            id="registerPassword"
+            placeholder="Contraseña"
+          />
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirmar contraseña"
+          />
+          <button type="button" onclick="submitForm()">Registrarse</button>
+        </form>
+      </div>
+
+      <!-- sección opción para iniciar sesión -->
+
+      <div class="toggle-container">
+        <div class="toggle">
+          <div class="toggle-panel toggle-left">
+            <h1>Bienvenido!</h1>
+            <p>
+              Introduce tus datos personales para utilizar todas las
+              funcionalidades
+            </p>
+            <button class="hidden" id="login">Iniciar Sesión</button>
+          </div>
+
+          <!-- sección opción para crear cuenta -->
+
+          <div class="toggle-panel toggle-right">
+            <h1>¡Hola, amigo!</h1>
+            <p>
+              ¿Ya tienes cuenta? ¡Puedes iniciar sesión con el botón de abajo!
+            </p>
+            <a href="login.html"
+              ><button class="hidden" id="register">Iniciar sesión</button></a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+    <script>
+      function submitForm() {
+        const user = document.getElementById("registerUser").value;
+        const email = document.getElementById("registerEmail").value;
+        const shop = document.getElementById("shop").value;
+        const password = document.getElementById("registerPassword").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        // Validar campos
+        if (user.length < 6) {
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "El nombre de usuario debe tener al menos 6 caracteres.",
+          });
+          return;
+        }
+
+        if (password.length < 6) {
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "La contraseña debe tener al menos 6 caracteres.",
+          });
+          return;
+        }
+
+        if (password !== confirmPassword) {
+          Swal.fire({
+            icon: "error",
+            title: "Error",
+            text: "Las contraseñas no coinciden.",
+          });
+          return;
+        }
+
+        // Enviar petición a la API
+        fetch("https://api.sellify.vip/api/v1/sign-up", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            user,
+            email,
+            password,
+            shop,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.status) {
+              // Petición exitosa
+              Swal.fire({
+                icon: "success",
+                title: "Éxito",
+                text: "Redirigiendo a inicio de sesión...",
+                timer: 5000,
+                timerProgressBar: true,
+                showConfirmButton: false,
+              }).then(() => {
+                window.location.href = "login.html";
+              });
+            } else {
+              // Error en la petición
+              Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: data.response,
+              });
+            }
+          })
+          .catch((error) => {
+            // Error en la conexión
+            Swal.fire({
+              icon: "error",
+              title: "Error",
+              text: "Hubo un problema en la conexión.",
+            });
+          });
+      }
+    </script>
+  </body>
+</html>

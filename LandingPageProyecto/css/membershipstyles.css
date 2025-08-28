@@ -1,0 +1,41 @@
+/* styles.css */
+
+.membership-plan {
+    background-color: #fff;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+    width: 400px;
+    /* Ajusta el ancho según tus necesidades */
+    max-width: 100%;
+    padding: 20px;
+    margin: 20px;
+}
+
+.membership-plan h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.membership-plan label {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.membership-plan button {
+    background-color: #5bacdf;
+    color: #fff;
+    font-size: 14px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.membership-plan button:hover {
+    background-color: #4d92bd;
+}

@@ -1,0 +1,86 @@
+:root {
+
+    /* Ccolores */
+    --mainColor: #64bcf4;
+    --hoverColor: #5bacdf;
+    --backgroundColor: #f1f8fc;
+    --darkOne: #312f3a;
+    --darkTwo: #45424b;
+    --lightOne: #919191;
+    --lightTwo: #aaa;
+    --fruit-salad: #4c9e70;
+
+    --black: #000;
+}
+
+body {
+    background-color: #c9d6ff;
+    background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+}
+
+.logo {
+    max-width: 50px;
+    margin-right: 10px;
+    margin-bottom: 5px;
+}
+
+.nav-decoration {
+    background-color: var(--bluemine);
+    min-height: 20px;
+}
+
+.nav-icons {
+    font-size: 25px;
+}
+
+.custom-nav {
+    background-color: var(--bluemine-light);
+}
+
+.custom-nav-item {
+    color: var(--lightOne) !important;
+    font-size: 16px;
+}
+
+.custom-nav-item:hover {
+    color: var(--hoverColor) !important;
+    transform: scale(1.05);
+}
+
+.custom-container-global {
+    background-color: var(--backgroundColor);
+}
+
+.custom-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 10%;
+}
+
+.shadow-lg {
+    box-shadow: 0 0 40px var(--seagull-dark) !important;
+}
+
+.custom-card-dark {
+    margin-right: 10px;
+    border: 0px !important;
+    background-color: var(--bluemine);
+    color: var(--ocean-green-light);
+}
+
+.custom-card-light {
+    margin-left: 10px;
+    border: 0px !important;
+    border-radius: 10px 0px 0px 10px !important;
+    background-color: var(--bluemine-light);
+    color: var(--ocean-green-light);
+}
+
+.contact-container {
+    background-color: var(--black);
+}
+
+.contact-footer {
+    background-color: var(--fruit-salad) !important;
+}
